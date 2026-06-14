@@ -1,0 +1,18 @@
+{
+  "name": "Toki Pona Flashcards",
+  "short_name": "Toki Pona",
+  "description": "Offline Toki Pona flashcards with sorting, shuffle, examples, pronunciation, and known-word tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7e8",
+  "theme_color": "#fff0d2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

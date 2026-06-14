@@ -1,0 +1,375 @@
+:root {
+  --bg: #fff7e8;
+  --header: #fff0d2;
+  --card: #fffaf0;
+  --ink: #251f1a;
+  --muted: #6b5d4f;
+  --line: #d7c4a5;
+  --gold: #d8a400;
+  --known: #ace7a3;
+  --known-border: #69b85c;
+  --button: #fffaf0;
+  --header-h: 118px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  display: grid;
+  grid-template-rows: var(--header-h) minmax(0, 1fr);
+}
+
+.app-header {
+  height: var(--header-h);
+  min-height: var(--header-h);
+  max-height: var(--header-h);
+  overflow: hidden;
+  padding: calc(6px + env(safe-area-inset-top)) 10px 7px;
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.progress {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #ffe5a8;
+  color: #5f4b29;
+  font-weight: 900;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  min-height: 31px;
+  max-height: 31px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-bottom: 4px;
+}
+
+.control-row::-webkit-scrollbar {
+  display: none;
+}
+
+.label {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-weight: 900;
+  font-size: 12px;
+  padding-right: 2px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.control-row button {
+  flex: 0 0 auto;
+  height: 28px;
+  border: 1px solid #bfa77e;
+  background: var(--button);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0 9px;
+  font-weight: 850;
+  font-size: 12px;
+  box-shadow: 0 1px 0 rgba(91,62,24,.12);
+  cursor: pointer;
+}
+
+.control-row button:active {
+  transform: translateY(1px);
+}
+
+.deck {
+  width: 100vw;
+  height: calc(100dvh - var(--header-h));
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-snap-stop: always;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: none;
+  background: var(--bg);
+}
+
+.card-screen {
+  flex: 0 0 100vw;
+  width: 100vw;
+  min-width: 100vw;
+  height: 100%;
+  min-height: 0;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.card-screen.hidden {
+  display: none;
+}
+
+.card {
+  position: relative;
+  width: min(94vw, 640px);
+  height: calc(100dvh - var(--header-h) - 16px - env(safe-area-inset-bottom));
+  min-height: 0;
+  max-height: none;
+  border: 2px solid #d3bd93;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 7px 0 rgba(91, 62, 24, .14);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.card-screen.known .card {
+  background: linear-gradient(180deg, rgba(172,231,163,.48), var(--card) 44%);
+  border-color: var(--known-border);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.front {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.back {
+  display: none;
+  align-content: start;
+  gap: 12px;
+  background: transparent;
+  padding-bottom: 74px;
+}
+
+.card-screen.flipped .front {
+  display: none;
+}
+
+.card-screen.flipped .back {
+  display: grid;
+}
+
+.word {
+  display: block;
+  max-width: calc(100% - 36px);
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-align: center;
+  line-height: .9;
+  font-weight: 950;
+  letter-spacing: -0.055em;
+  font-size: clamp(48px, 18vw, 132px);
+}
+
+.back-top {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.pos {
+  justify-self: start;
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f1e3c7;
+  color: #6b5d4f;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.word-pron {
+  justify-self: end;
+  text-align: right;
+  min-width: 0;
+}
+
+.small-word {
+  font-size: clamp(40px, 13vw, 82px);
+  font-weight: 950;
+  letter-spacing: -0.04em;
+  line-height: .95;
+  white-space: nowrap;
+}
+
+.pron {
+  margin-top: 4px;
+  font-size: clamp(20px, 5.3vw, 34px);
+  color: #7b4d20;
+  font-weight: 950;
+}
+
+.meaning {
+  text-align: center;
+  font-size: clamp(24px, 6vw, 42px);
+  line-height: 1.12;
+  font-weight: 850;
+}
+
+.examples {
+  display: grid;
+  gap: 9px;
+}
+
+.example {
+  border: 1px solid #ead9b7;
+  border-radius: 14px;
+  background: #fff7e8;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.example b {
+  font-size: clamp(20px, 5vw, 30px);
+  line-height: 1.1;
+}
+
+.example span {
+  color: var(--muted);
+  font-size: clamp(15px, 3.8vw, 21px);
+  line-height: 1.22;
+}
+
+.known-star {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #9b8f7d;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 900;
+  text-shadow: 0 2px 0 rgba(91,62,24,.14);
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.card-screen.known .known-star {
+  color: var(--gold);
+  font-size: 0;
+}
+
+.card-screen.known .known-star::before {
+  content: "★";
+  font-size: 40px;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 2px 0 rgba(91,62,24,.18);
+}
+
+@media (max-height: 760px) {
+  :root {
+    --header-h: 104px;
+  }
+
+  .app-header {
+    padding-top: calc(5px + env(safe-area-inset-top));
+    padding-bottom: 5px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .title-row {
+    margin-bottom: 4px;
+  }
+
+  .control-row {
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    margin-bottom: 3px;
+  }
+
+  .control-row button,
+  .progress,
+  .label {
+    font-size: 11px;
+  }
+
+  .control-row button {
+    height: 25px;
+    padding: 0 8px;
+  }
+
+  .face {
+    padding: 14px;
+  }
+
+  .known-star {
+    left: 14px;
+    bottom: 14px;
+    font-size: 34px;
+  }
+
+  .card-screen.known .known-star::before {
+    font-size: 34px;
+  }
+}

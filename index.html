@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toki Pona Flashcards</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fff0d2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toki Pona">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="title-row">
+    <h1>Toki Pona</h1>
+    <div id="progress" class="progress">0 / 120 known</div>
+  </div>
+
+  <div class="control-row" aria-label="Sort controls">
+    <span class="label">Sort by</span>
+    <button id="sortAZ" type="button">A–Z</button>
+    <button id="sortZA" type="button">Z–A</button>
+    <button id="sortPOS" type="button">Part of speech</button>
+    <button id="shuffle" type="button">Shuffle</button>
+  </div>
+
+  <div class="control-row" aria-label="Progress controls">
+    <button id="showAll" type="button">Show all</button>
+    <button id="hideKnown" type="button">Hide known</button>
+    <button id="resetKnown" type="button">Reset known</button>
+  </div>
+</header>
+
+<main id="deck" class="deck" aria-label="Toki Pona flashcards"></main>
+
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#fff0d2"/>
+<rect x="72" y="96" width="368" height="320" rx="42" fill="#fffaf0" stroke="#d3bd93" stroke-width="16"/>
+<text x="256" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="118" font-weight="900" fill="#251f1a">toki</text>
+<text x="256" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#7b4d20">pona</text>
+</svg>
